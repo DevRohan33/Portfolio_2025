@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import HandNote from "@/components/HandNote";
 import ProjectGallery from "@/components/ProjectGallery";
+import { imageSize } from "@/content/imageSizes";
 
 export function generateStaticParams() {
   return Object.keys(caseStudies).map((slug) => ({ slug }));
@@ -176,14 +177,14 @@ export default async function CaseStudyPage({
           )}
 
           {study.image && (
-            <Reveal className="mt-10 relative aspect-[16/10] rounded-card overflow-hidden border border-paper-text/10 bg-white">
+            <Reveal className="mt-10 rounded-card overflow-hidden border border-paper-text/10 bg-white">
               <Image
                 src={study.image}
                 alt={`${study.name} preview`}
-                fill
+                {...imageSize(study.image)}
                 priority
                 sizes="(min-width: 1280px) 1216px, 100vw"
-                className="object-cover object-top"
+                className="block w-full h-auto"
               />
             </Reveal>
           )}

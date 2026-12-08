@@ -42,4 +42,5 @@ export const topicLabel: Record<Note["topic"], string> = {
   RAG: "RAG & AI",
   DATA: "Data",
   INFRA: "Infrastructure",
+  AUTOMATION: "Automation",
 };

@@ -48,15 +48,16 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "rybo",
     name: "RYBO",
     summary:
-      "Run Your Business Operation - billing, stock, dues, deliveries and team for wholesale distributors, on Android and the web. Formerly MyLedger, and running a real distributor's business every day.",
-    role: "Product & systems design, built with Claude Code as an engineering partner",
+      "Run Your Business Operations - my own SaaS product for wholesalers and distributors across India: billing, stock, dues, deliveries, team and reports on Android and the web. It began as a free app for one distributor and is now self-serve, with a 7-day free trial and paid plans from ₹299 a month.",
+    role: "Founder - product & systems design, built with Claude Code as an engineering partner",
     stack:
-      "Flutter · Riverpod · Firebase (Firestore, Cloud Functions) · Razorpay · S3",
-    timeline: "2026 - ongoing · v1.3.7",
-    status: "Live - Gate of India Food",
+      "Flutter · Riverpod · Firebase (Auth, Firestore, Cloud Functions, FCM) · Razorpay · S3 · Resend · Google Sheets API",
+    timeline: "2026 - ongoing · v1.3.11",
+    status: "Live - self-serve SaaS, first customer Gate of India Food",
     links: [
       { label: "rybo.rohanparveag.in", href: "https://rybo.rohanparveag.in" },
       { label: "Web app", href: "https://app.rybo.rohanparveag.in" },
+      { label: "Pricing", href: "https://rybo.rohanparveag.in/#pricing" },
     ],
     image: "/projects/rybo/cover.webp",
     gallery: [
@@ -104,12 +105,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem: [
       "Every wholesale business I looked at runs on a paper notebook - stock, dues, and per-buyer pricing tracked by hand. Goods go out with a delivery boy, every buyer has their own rate, and every unpaid rupee has to be remembered and chased. The owner can't see profit in real time, and staff mistakes stay invisible until a reconciliation goes wrong.",
       "RYBO replaces the notebook. One bill saves the sale, moves the stock, records the money, starts the delivery and updates the customer's due - at once, on every phone and PC in the shop.",
+      "It started as a free app for one distributor, Gate of India Food, and grew one real problem at a time. Today it's a product any wholesaler can sign up for: a 7-day free trial, then Starter, Business, Growth and Enterprise plans from ₹299 to ₹1,499 a month, sized by bills a month and team seats, paid in the app with no auto-renewal.",
     ],
     constraints: [
       "Real, non-technical end users - every screen has to work without training",
       "Several staff billing at the same time on one shared company account",
       "Patchy connectivity on the shop floor - billing can't stop when the signal drops",
       "Real money: a double tap or a retry must never count a payment twice",
+      "Many businesses on one backend - no company may ever see another's data",
+      "Plan limits - bills a month, seats - have to hold even against a modified app",
       "Old app versions stay installed in the field, so backend changes have to roll out in steps",
     ],
     architecture:
@@ -121,7 +125,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Offline queue - bills made without signal wait on the device and sync themselves; nothing is silently lost",
       "Stored aggregates - triggers maintain customer dues, daily stats and bill counters, so reads stay flat as data grows",
       "Security rules - per-company isolation and Owner / Admin / Staff roles; purchase cost lives in a private ledger staff can't read",
-      "Razorpay - checkout in the app, pricing and verification on the server",
+      "Plans - five tiers metered by bills a month and seats, checked on the server; Razorpay checkout in the app, pricing and verification on the server",
+      "Khata link - a private page per customer with their balance, last 30 bills and UPI pay; the customer taps \"I have paid\", the owner confirms",
+      "Outside the app - live Google Sheets sync, daily or weekly email summaries, PDF bills for WhatsApp, Google or SMS-OTP sign-in",
     ],
     decisions: [
       {
@@ -137,14 +143,22 @@ export const caseStudies: Record<string, CaseStudy> = {
         body: "Dashboard figures and customer dues come from aggregates kept up to date by triggers, so the customer list is one small live read whether the business has fifty bills or fifty thousand.",
       },
       {
+        title: "From one distributor's app to a product anyone can buy",
+        body: "Turning it into a product meant self-serve signup, a trial small enough to try but not to run a business on (one user, two products, two customers, 30 bills), and plan limits enforced by the server rather than trusted from the app. Paying is always the owner's choice: no auto-renewal and no setup fee.",
+      },
+      {
+        title: "Customers see their dues without installing anything",
+        body: "Chasing dues is a daily job in wholesale. The khata link gives each buyer a private page with their balance and recent bills, and a UPI button. A customer's \"I have paid\" is only a claim until the owner confirms it, so the ledger never moves on someone else's word.",
+      },
+      {
         title: "Built with Claude Code as an engineering partner",
         body: "I specified the data model, the server's transaction boundaries, the security rules and the UX; Claude Code handled a large share of implementation. The judgment call was knowing what to specify precisely - schema, access rules, pricing logic - and what to delegate. Not outsourcing the thinking, just the typing.",
       },
     ],
     results: [
       { value: "2,000+", caption: "Bills processed" },
-      { value: "4+ mo", caption: "Live with a real distributor" },
-      { value: "2", caption: "Platforms - Android and web" },
+      { value: "6+ mo", caption: "Live in a real business" },
+      { value: "₹299", caption: "Plans from, per month" },
     ],
     whatIdRedo:
       "I'd make the server the authority for money from day one. Starting with client-side writes was the right call for speed, but moving off them with old app versions still installed meant a staged rollout - feature switches and a minimum-build gate - that a server-first design would never have needed.",
@@ -210,11 +224,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "abhyas",
     name: "Abhyas Voice Coach",
     summary:
-      "A real-time voice agent that interviews you and coaches your English - sub-second streaming replies, real interruption, and a coach that scores every answer without ever slowing the conversation.",
-    role: "Sole builder",
+      "An open-source, real-time voice agent that interviews you and coaches your English. It runs the session to a plan with tools and memory, a second supervising agent reviews every answer and steers the next turn, and spoken replies still arrive in under a second.",
+    role: "Creator & maintainer",
     stack:
-      "Python · FastAPI · asyncio · WebSockets · Sarvam STT / LLM / TTS · SQLite · vanilla JS",
-    timeline: "2026",
+      "Python 3.11+ · FastAPI · asyncio · WebSockets · Sarvam STT / LLM with tool calling / TTS · SQLite · vanilla JS",
+    timeline: "2026 - ongoing",
     status: "Open source · MIT",
     links: [
       {
@@ -239,25 +253,36 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     problem: [
       "Mock-interview practice needs either another person or a chatbot with a voice bolted on. Neither tracks how you actually perform - filler words, tense errors, whether your answers have structure - and neither uses that history to decide what to ask next.",
-      "Abhyas is a hard systems-design interviewer, a warm HR panellist or a patient English tutor, chosen in the browser and changeable mid-session. It runs on your own machine, and your API key never leaves the Python process.",
+      "Abhyas is seven interviewers in one: a backend interviewer, a system-design panel, a warm HR panellist, an IELTS speaking examiner with a cue card and an estimated band, a recruiter on a salary call, a presentation coach and a patient English tutor - each with its own rubric, chosen in the browser. It isn't a chatbot with a voice attached: it runs the session to a plan, keeps the time, sets homework, remembers you across sessions and changes its own difficulty. It runs on your own machine, and your API key never leaves the Python process.",
     ],
     constraints: [
       "Latency - a spoken reply that takes three seconds feels broken",
       "Real interruption - talking over it has to stop it mid-word",
+      "An agent that calls tools mid-conversation still can't add latency",
       "Text-to-speech is billed per character, so speech nobody hears is wasted money",
       "Runs locally: no cloud backend, the key never reaches the browser",
     ],
     architecture:
-      "Two loops that share state but never share a deadline. The fast loop owns the microphone-to-speaker path and awaits nothing except speech recognition, the model and speech synthesis. Scoring, memory and database writes run on a slow loop, fired and forgotten.",
+      "Two loops that share state but never share a deadline. The fast loop owns the microphone-to-speaker path and its agent loop - the model and its tools - and awaits nothing except speech recognition, the model and speech synthesis. A supervisor on the slow loop scores each answer, writes memory and the database, and hands steering notes to the interviewer before its next turn.",
     architectureBullets: [
-      "Fast loop - mic → STT + VAD (saaras:v4) → turn engine → streaming LLM → TTS (bulbul:v3) → jitter buffer → speaker",
-      "Clause-level chunking and sockets pre-warmed at session start, for sub-second replies",
+      "Fast loop - mic → STT + VAD (saaras:v4) → turn engine (LLM ⇄ tools) → TTS (bulbul:v3) → jitter buffer → speaker",
+      "Agent tools - recall, advance_plan, give_hint, remember, set_task, adjust_difficulty, start_timer, show_cue_card, end_round; all act on in-memory session state",
+      "Live status block every turn - the clock, the plan position and what the coach noticed; at time-up it wraps up and ends the round itself",
+      "Supervisor - batch-scores each answer against the persona's own rubric and the question actually asked, then steers: \"ask for a measurable result\"",
+      "Adaptive difficulty - three strong answers raise the level, three weak ones lower it",
       "Barge-in state machine - stops mid-word, drops queued audio, keeps only what you actually heard",
-      "Slow loop - a second model scores clarity, structure, depth and correctness, and updates your profile",
-      "Personas as YAML - role, voice, VAD timing, tools and dials, hot-reloaded on save",
-      "SQLite (WAL) - transcripts, scores, tasks and latency marks, all stored locally",
+      "Seven personas as YAML - role, voice, VAD timing, tools, rubric and dials, hot-reloaded on save",
+      "SQLite (WAL) - transcripts, scores, memory, homework and latency marks; a progress dashboard and full JSON export",
     ],
     decisions: [
+      {
+        title: "A supervisor that steers, not just scores",
+        body: "A scorecard after the session is a report. Feeding the supervisor's review back to the interviewer as short notes for its next turns makes it a coach: the agent asking you questions changes what it asks because of how you just answered.",
+      },
+      {
+        title: "Tools on the fast path, but only against memory",
+        body: "Tools like advance_plan or set_task run inside the conversation, so they read and write in-memory session state only - persistence happens later on the slow loop. The one cost is a tool whose answer the model must read, which takes one extra model call on that turn, and nothing else.",
+      },
       {
         title: "Nothing on the fast path waits for intelligence",
         body: "Scoring, corrections and summarisation are create_task'd and forgotten while you're already hearing the reply. Adding more analysis therefore costs zero latency - the rule that keeps the conversation fast is structural, not a matter of tuning.",
@@ -277,11 +302,109 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     results: [
       { value: "<1 s", caption: "Spoken reply, streamed end to end" },
-      { value: "42", caption: "Tests, no key or network needed" },
-      { value: "3", caption: "Personas, hot-reloaded from YAML" },
+      { value: "129", caption: "Tests, no key or network needed" },
+      { value: "7", caption: "Personas, each with its own rubric" },
     ],
     whatIdRedo:
       "I'd add per-hop latency marks before the first feature, not after. Every tuning decision - silence duration, clause size, socket pre-warming - depended on knowing which hop the time was going to, and measuring is cheaper than guessing.",
+  },
+  igautopilot: {
+    slug: "igautopilot",
+    name: "igautopilot",
+    summary:
+      "An open-source Instagram autopilot for founders: it finds posts beating their own account's average in your niche, turns the pattern into ideas for your product, designs carousels and text reels, prepares tomorrow's posts tonight for one-click approval, and posts them on time through Meta's official API - all from your own computer.",
+    role: "Creator & maintainer - built as the engine behind my own app's Instagram",
+    stack:
+      "Python 3.9+ (standard-library core) · Instagram Graph API · Playwright · ffmpeg · Claude API (optional) · launchd / cron",
+    timeline: "2026 · v1.0.0",
+    status: "Open source · MIT",
+    links: [
+      { label: "GitHub", href: "https://github.com/DevRohan33/igautopilot" },
+    ],
+    notice: "Screenshots use the project's demo data for a fictional brand.",
+    image: "/projects/igautopilot/cover.webp",
+    gallery: [
+      {
+        src: "/projects/igautopilot/dashboard.webp",
+        alt: "igautopilot dashboard with account overview, pipeline and calendar",
+        width: 1440,
+        height: 900,
+        caption: "The local dashboard: account numbers, the six-folder pipeline and what posts next",
+      },
+      {
+        src: "/projects/igautopilot/calendar.webp",
+        alt: "Tomorrow's prepared Instagram posts waiting for approval",
+        width: 1140,
+        height: 490,
+        caption: "Tomorrow, prepared tonight - each post with a preview, its caption and Approve",
+      },
+      {
+        src: "/projects/igautopilot/carousel.webp",
+        alt: "Carousel slides generated by igautopilot",
+        width: 1504,
+        height: 450,
+        caption: "Carousels designed from an idea card and rendered at 1080×1350",
+      },
+      {
+        src: "/projects/igautopilot/research.webp",
+        alt: "Viral research ranked by outlier score with hook patterns",
+        width: 1140,
+        height: 321,
+        caption: "Viral research: posts ranked by how far they beat their own account's median",
+      },
+    ],
+    problem: [
+      "A founder who ships a product is then asked by Instagram for a post every day: work out what to post, make it, write the caption, and remember to post it at the right time. Most keep it up for about two weeks.",
+      "igautopilot turns that into roughly a minute a day. It studies what is working in your niche, writes post ideas for your product from notes you keep in plain Markdown, designs the carousels and text reels, and has tomorrow's posts ready by this evening. You open the dashboard, click Approve, and it posts on schedule. Prefer to film everything yourself? Drop finished videos into a folder and it handles captions, timing and posting.",
+    ],
+    constraints: [
+      "Official API only - no scraping, no browser automation against Instagram, human posting volumes",
+      "Runs on a laptop that sleeps, so the schedule has to survive the lid being closed",
+      "Nothing is posted without the owner's approval",
+      "The token, content and numbers never leave the machine, and never reach git",
+      "AI is optional - without an API key, everything except writing still works",
+    ],
+    architecture:
+      "A workspace of six numbered folders that content moves through, 1 to 6: resources, research, studio, calendar, published and reports. A 15-minute tick from launchd or cron does whatever is due - post an approved slot, prepare tomorrow, refresh research, sync numbers - and a local dashboard shows it all with Approve buttons.",
+    architectureBullets: [
+      "Research - Business Discovery, Hashtag Search, a CSV inbox of posts you found, and your own posts; each scored against its own account's median",
+      "Hooks - the first line of every outlier is labelled (number list, how-to, question, mistake, contrarian, proof…) and written to a swipe file",
+      "Ideas - idea cards for your product, grounded only in your 1-resources/ notes; Claude writes them if a key is set",
+      "Studio - HTML templates rendered to PNG and MP4 with Playwright and ffmpeg; change one CSS file and every design follows",
+      "Calendar - each evening tomorrow is prepared as drafts; nothing posts until approved",
+      "Scheduler - a tick every 15 minutes with catch-up after sleep, quiet hours, a minimum gap between posts and retries on network errors",
+      "Graph API client - resumable video upload, publishing-quota checks, insights",
+      "Privacy - the workspace is git-ignored, and a git hook plus a CI check fail on any personal file",
+    ],
+    decisions: [
+      {
+        title: "Rank by the account's own median, not raw views",
+        body: "50k views on a 2M-follower account is a normal day; 50k on a 3k account is a signal. Every post is divided by its own account's median, and only those at 1.5× or more go into the swipe file - so research finds what broke out, not just who is already big.",
+      },
+      {
+        title: "Copy the shape, never the content",
+        body: "What carries over from a viral post is its hook type and format, not its words. Ideas are written for your product from your own notes, which keeps the output original and keeps the AI from inventing claims about a product it doesn't know.",
+      },
+      {
+        title: "Prepare tomorrow tonight, behind an approval",
+        body: "Posting is the part people forget; approving is the part they'll actually do. Doing the work the evening before turns the daily habit into one decision, and the approval gate means nothing ever goes out that the owner hasn't seen.",
+      },
+      {
+        title: "A laptop is not a server",
+        body: "A missed slot posts when the computer wakes, the same day. If the evening prep was missed, today is prepared on the next tick. But nothing posts in quiet hours - a slot still missed by then is skipped, not fired at 2 a.m. - and two automatic posts always keep a minimum gap.",
+      },
+      {
+        title: "Some things stay manual on purpose",
+        body: "Comment replies and DMs are drafted, never sent automatically, because automated replies are what gets accounts restricted. Defaults stay at human volume - two reels and one story a day - and the doctor command shows the remaining API quota.",
+      },
+    ],
+    results: [
+      { value: "~1 min", caption: "A day, to approve tomorrow" },
+      { value: "0", caption: "Servers to host" },
+      { value: "2 OS", caption: "CI on macOS and Ubuntu" },
+    ],
+    whatIdRedo:
+      "I'd put the scheduler behind a small interface from day one. launchd and cron cover macOS and Linux, but Windows isn't supported yet - and with an interface in place, Task Scheduler would be one new adapter instead of a change to the core.",
   },
   techpluse: {
     slug: "techpluse",
@@ -399,6 +522,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem: [
       'You want the ten jobs worth your morning, not the two hundred a job board thinks you should see. Tools that promise this either scrape LinkedIn - which breaks its terms and risks the account a job search depends on - or rank by keyword count, which puts a job that says "Python" five times above the one that actually fits.',
       "Job Radar takes the legitimate path: LinkedIn will email you matching jobs every day if you ask. That email is a permission-granted feed. The pipeline reads it, enriches the shortlist, scores each role against my own skill tiers and CV, and writes one row per job into a sheet I own.",
+      "In its first 26 daily runs it read and scored 558 openings - about 21 a day - and marked 41 of them (8 Strong, 33 Worth a look) as worth my time. The other 93% went straight to the archive without me reading them.",
     ],
     constraints: [
       "No scraping and no browser automation - only data I was already sent",
@@ -435,9 +559,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     results: [
+      { value: "558", caption: "Jobs scored in its first 26 runs" },
+      { value: "7%", caption: "Surfaced - 41 worth a look" },
       { value: "₹0", caption: "Monthly running cost" },
-      { value: "57", caption: "Tests, fully offline" },
-      { value: "07:15", caption: "IST, every morning" },
     ],
     whatIdRedo:
       "I'd log outcomes from the very first application. The status column is training data: with around thirty resolved applications, callback rate by score band shows whether the weights are right - and starting that log on day one is the cheapest way to make the score earn trust.",

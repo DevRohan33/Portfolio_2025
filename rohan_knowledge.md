@@ -6,7 +6,7 @@ subject_aliases:
 doc_type: personal_knowledge_base
 purpose: Retrieval source for Rohan's portfolio chatbot
 version: 1.1
-last_updated: 2026-10-03
+last_updated: 2026-12-08
 language: en
 ---
 
@@ -107,19 +107,20 @@ Rohan built the backend pipeline first and shipped the frontend afterward. He de
 
 > Rohan's portfolio also lists a project called "AI News Intelligence Platform (Brave MCP + LLM Pipeline)." This is the same system as TechPluse under its earlier working name.
 
-### 4.2 RYBO (formerly MyLedger) - wholesale billing and operations app
+### 4.2 RYBO (formerly MyLedger) - Rohan's own billing and operations SaaS product
 
-**Name:** RYBO stands for "Run Your Business Operation". It was called MyLedger until version 1.3.0; both names refer to the same product.
+**Name:** RYBO stands for "Run Your Business Operations". It was called MyLedger until version 1.3.0; both names refer to the same product.
+**What it is:** Rohan's own product - a self-serve SaaS for wholesalers and distributors across India. Any business can sign up and start a free trial; it is not a one-client project.
 **Website:** https://rybo.rohanparveag.in · **Web app:** https://app.rybo.rohanparveag.in
-**Status:** Live in production for 4+ months, current version 1.3.7
-**Real customer:** Gate of India Food (https://www.gateofindiafood.com), an operating wholesale food distribution business
+**Status:** Live in production for 6+ months, current version 1.3.11, improved continuously
+**First customer:** Gate of India Food (https://www.gateofindiafood.com), an operating wholesale food distribution business, which used it from the very first version
 **Volume:** 2,000+ bills generated and counting
-**Role:** Product and systems architect, end to end
+**Role:** Founder - product and systems architect, end to end
 **Stack:** Flutter (Dart) with Riverpod and go_router; Firebase Auth, Cloud Firestore and Cloud Functions (Node.js 22, asia-south1); Razorpay payments; S3-compatible storage via short-lived signed upload links; Firebase Cloud Messaging; Resend email; Google Sheets API
-**Platforms:** Android app (APK, direct download from the website) and a web app for laptops, desktops and tablets. Not yet on the Play Store.
-**Pricing:** 7-day free trial, then Starter, Business, Growth and Enterprise plans, paid monthly, quarterly or yearly in the app via Razorpay.
+**Platforms:** Android app (APK, direct download from the website, Android 7 or newer) and a web app for laptops, desktops, tablets and iPhone (via Safari). Not yet on the Play Store.
+**Pricing:** 7-day free trial with no payment (1 user, 2 products, 2 customers, 30 bills). Then Starter ₹299/month (300 bills a month, 4 people), Business ₹599/month (1,000 bills, 8 people), Growth ₹999/month (3,000 bills, 15 people) and Enterprise ₹1,499/month (unlimited bills, 25 people). Every plan has every feature. Longer terms are cheaper; no auto-renewal and no setup fee; paid in the app by UPI, card or net banking via Razorpay.
 
-RYBO replaces the paper ledger book that wholesale companies and distribution agencies use to track stock, bill shop owners and chase payments. One bill saves the sale, moves the stock, records the money, starts the delivery and updates the customer's due at once.
+RYBO replaces the paper ledger book that wholesale companies and distribution agencies use to track stock, bill shop owners and chase payments. One bill saves the sale, moves the stock, records the money, starts the delivery and updates the customer's due at once. It started as a free app for one distributor and became a product any wholesaler can buy, growing one real problem at a time.
 
 Features:
 
@@ -130,8 +131,10 @@ Features:
 - Owner, Admin and Staff roles; invites by code; activity tracked on every bill, payment and stock change
 - Reports, profit and loss, expenses and transaction history; Google Sheets sync and daily or weekly summary emails
 - Offline billing: bills made without internet are kept on the device and sync by themselves
+- Khata link: a private page per customer showing their balance, last 30 bills and payments, with UPI pay (GPay, PhonePe, Paytm, BHIM); the customer taps "I have paid" and the owner confirms. Customers can also send reorder requests.
+- Numbered PDF bills for WhatsApp with GST number; sign-in with Google or mobile number (SMS OTP); team invites over WhatsApp; push alerts
 
-**Architecture.** The apps read live from Firestore, but every write that moves money, stock or plan usage goes through Cloud Functions as a single Firestore transaction carrying an ID generated on the device, so a retry, double tap or offline replay is applied exactly once. Triggers maintain running totals (customer dues, daily stats, bill counters) so screens read stored figures instead of adding up history. Firestore security rules keep each company's data separate and enforce roles. The first version wrote directly to Firestore with security rules doing access control; Rohan moved money-moving writes to the server once several staff were billing at the same time, rolling the change out in stages because old app versions stay installed.
+**Architecture.** The apps read live from Firestore, but every write that moves money, stock or plan usage goes through Cloud Functions as a single Firestore transaction carrying an ID generated on the device, so a retry, double tap or offline replay is applied exactly once. Triggers maintain running totals (customer dues, daily stats, bill counters) so screens read stored figures instead of adding up history. Firestore security rules keep each company's data separate and enforce roles. Plan limits (bills a month and seats) are checked on the server, and Razorpay payments are priced and verified on the server, not in the app. The first version wrote directly to Firestore with security rules doing access control; Rohan moved money-moving writes to the server once several staff were billing at the same time, rolling the change out in stages because old app versions stay installed.
 
 **On how it was built.** Rohan is direct about this and the chatbot should be too: he is not a Flutter developer and did not hand-write the code. He designed the system end to end - the UI/UX, the data architecture, the server's transaction boundaries, the security rules, and the subscription logic - and built it using Claude Code as an AI engineering partner. He frames this as product and systems architecture, which is accurate. The judgment involved is knowing what to specify and what to delegate, and the proof is that the system has been running in a real business for months.
 
@@ -153,13 +156,15 @@ A unified AI workspace for startups, intended to replace several separate tools.
 ### 4.4 Abhyas Voice Coach - real-time voice interview and English coach
 
 **Status:** Open source (MIT) at https://github.com/DevRohan33/Abhyas-Voice-Coach - runs locally on the user's machine
-**Role:** Sole builder
+**Role:** Creator and maintainer (sole builder)
 **Stack:** Python 3.11+, FastAPI, asyncio, WebSockets; Sarvam AI models - saaras:v4 speech-to-text, sarvam-105b-conversations LLM with tool calling, bulbul:v3 text-to-speech; SQLite (WAL mode); plain HTML, CSS and vanilla JavaScript with no build step
-**Tests:** 42 tests that need no API key or network
+**Tests:** 129 tests (122 Python, 7 player) that need no API key or network
 
-Abhyas, built by SK Rohan Parveag, is a real-time voice agent that interviews you and coaches your English. The user picks a persona in the browser - a technical backend-engineering interviewer, an HR panellist, or an English tutor - and talks; it answers in voice in real time. It tracks filler words, tense errors and answer structure, and uses that history to choose what to ask next.
+Abhyas, built by SK Rohan Parveag, is Rohan's flagship open-source project: a real-time voice agent that interviews you, coaches your English, and gets better at it every session. It is an agent, not a chatbot with a voice: it runs the session to a plan, keeps the time, sets homework, remembers what you tell it across sessions, looks up your history and changes its own difficulty, while a second, slower supervisor agent reviews every answer and tells it what to do differently on the next turn.
 
-How it works: two loops that share state but never share a deadline. The fast loop owns the microphone-to-speaker path (speech recognition with voice activity detection, a streaming turn engine, streaming speech synthesis, and a jitter buffer) and awaits nothing else. A slow loop scores each answer on clarity, structure, depth and correctness, writes the learner profile, and sets homework tasks - all fired and forgotten, so adding intelligence costs no latency. Other details: sub-second replies through clause-level chunking and pre-warmed sockets; real barge-in that stops mid-word and keeps only what the user actually heard in the history; backchannels like "mm", "yeah" or "haan" don't interrupt; personas are YAML files that hot-reload; text-to-speech is paced to playback so interrupted speech isn't paid for; the API key never reaches the browser.
+Seven personas, each with its own rubric: backend interview, system design, HR panel, IELTS speaking mock test (with cue card and estimated band), salary negotiation, presentation coach and English fluency. Agent tools: recall, advance_plan, give_hint, remember, set_task, adjust_difficulty, start_timer, show_cue_card and end_round. Adaptive difficulty: three strong answers in a row raise the level, three weak ones lower it. Other features: AI-generated interview plans from a target role, live dials (difficulty, strictness, correction style), a profile it fills in from what you say, homework tracking, readable session history with debriefs, progress tracking (score trend, filler rate per minute, latency percentiles, estimated spend), and JSON export.
+
+How it works: two loops that share state but never share a deadline. The fast loop owns the microphone-to-speaker path (speech recognition with voice activity detection, a turn engine running the agent loop of model and tools, streaming speech synthesis, and a jitter buffer) and awaits nothing else. Tools run on the fast path but only against in-memory session state. The slow loop scores each answer against the persona's rubric, writes memory and the database, and hands steering notes to the interviewer before its next turn - all fired and forgotten, so adding intelligence costs no latency. Other details: sub-second replies through clause-level chunking and pre-warmed sockets; real barge-in that stops mid-word and keeps only what the user actually heard in the history; backchannels like "mm", "yeah" or "haan" don't interrupt; personas are YAML files that hot-reload; text-to-speech is paced to playback so interrupted speech isn't paid for; the API key never reaches the browser.
 
 ### 4.5 Job Radar - daily job-matching pipeline
 
@@ -170,6 +175,23 @@ How it works: two loops that share state but never share a deadline. The fast lo
 **Tests:** 57 tests, fully offline
 
 Job Radar, built by SK Rohan Parveag for his own job search, reads LinkedIn's own job-alert emails instead of scraping LinkedIn, scores every opening against his skill tiers and CV, and appends the ranked result to a Google Sheet. Five stages: read alerts over IMAP (read-only), parse the alert HTML with a plain-text fallback, gate on hard filters and fetch only the top 15 job descriptions (cached permanently), score with a seven-part weighted rubric plus optional OpenAI rescoring of the top ~15, and write to the sheet with dedup on job_id. Design choices: gate before scoring; weight freshness like a skill; cap scores based only on the email at 70% of the skill component; treat the AI layer as an optional upgrade with a fallback to the rule score; and fail loudly - exit code 2 and an automatic GitHub issue when emails arrive but nothing parses, plus a heartbeat commit so GitHub doesn't disable the schedule.
+
+**Real output:** in its first 26 daily runs (September to early October 2026) Job Radar read and scored 558 job openings, about 21 a day, and surfaced 41 of them - 8 rated Strong and 33 Worth a look, about 7% - while the other 93% were archived automatically.
+
+### 4.6 igautopilot - Instagram autopilot for founders
+
+**Status:** Open source (MIT) at https://github.com/DevRohan33/igautopilot - version 1.0.0, runs locally on macOS or Linux
+**Role:** Creator and maintainer (sole builder). It started as the engine behind Rohan's own app's Instagram.
+**Stack:** Python 3.9+ with a standard-library-only core (no web framework, no database, nothing to host); Instagram Graph API (Meta's official API); Playwright and ffmpeg to render HTML designs to PNG and MP4; optional Claude API (Anthropic) for ideas, captions and reply drafts; launchd or cron for scheduling
+**Tests:** CI on macOS and Ubuntu, Python 3.9 and 3.13, with a check that fails on any personal file
+
+igautopilot, built by SK Rohan Parveag, runs a founder's Instagram from their own computer. It finds posts that beat their own account's median in the founder's niche, turns those patterns into post ideas for the founder's product, designs carousels and animated text reels, prepares tomorrow's posts every evening for one-click approval, and posts them on schedule. Three modes: manual (you make the posts; it handles captions, timing and posting), assisted, and auto (about a minute a day to approve tomorrow).
+
+How it works: a workspace of six numbered folders that content moves through - resources, research, studio, calendar, published, reports. Viral research scores every post against its own account's median (views, or likes plus three times comments) and keeps posts at 1.5 times the median or more, labelling each one's hook pattern (number list, how-to, question, mistake, contrarian, proof, before/after, story). Ideas are grounded only in the founder's own Markdown notes. A scheduler tick every 15 minutes catches up after the computer sleeps, respects quiet hours, keeps a minimum gap between posts and retries on network errors. Nothing posts without approval. Comment replies and DMs are drafted but never sent automatically, posting stays at human volume (two reels and one story a day by default), and the workspace with the token and content is git-ignored, with a git hook and a CI check blocking personal files.
+
+### 4.7 Other open-source projects
+
+All MIT-licensed on GitHub (https://github.com/DevRohan33): architecture-agent, a Claude Code subagent that writes evidence-backed architecture docs with Mermaid diagrams; before-you-deploy, AI prompts and security checklists to review a web app before production; and wasabi-image-optimizer, a Python desktop tool that bulk-compresses images in Wasabi S3 to WebP in parallel, with stop and resume.
 
 ---
 
@@ -211,7 +233,7 @@ Retrieval note: this section deliberately includes both short and expanded forms
 
 ### 6.1 AI systems
 
-Retrieval-Augmented Generation (RAG), including multi-tenant RAG architectures. Multi-agent systems and agentic AI. Tool-calling agents that act on external systems. LangChain. LangGraph. Model Context Protocol (MCP), including Brave MCP. Large Language Models (LLMs). OpenAI API integration, including function calling. Cohere. Sarvam AI speech and language models (speech-to-text, text-to-speech, LLM) for real-time voice agents. Hugging Face ecosystem. Prompt engineering. Embeddings. Vector databases: Pinecone, Weaviate, FAISS, Chroma. Enterprise chatbot development. AI-driven summarisation and lead extraction.
+Retrieval-Augmented Generation (RAG), including multi-tenant RAG architectures. Multi-agent systems and agentic AI. Tool-calling agents that act on external systems. LangChain. LangGraph. Model Context Protocol (MCP), including Brave MCP. Large Language Models (LLMs). OpenAI API integration, including function calling. Cohere. Sarvam AI speech and language models (speech-to-text, text-to-speech, LLM) for real-time voice agents. Voice agents and voice AI: streaming speech-to-text, LLM and text-to-speech over WebSockets, tool calling inside a live conversation, barge-in and interruption handling. Vision AI and computer vision: document scanning, optical character recognition (OCR) and extracting text and structured data from documents and images. Anthropic Claude API. Hugging Face ecosystem. Prompt engineering. Embeddings. Vector databases: Pinecone, Weaviate, FAISS, Chroma. Enterprise chatbot development. AI-driven summarisation and lead extraction.
 
 ### 6.2 Backend and data
 
@@ -330,7 +352,7 @@ A: Approximately one year and seven months professionally as of August 2026, all
 A: Substantial and production-grade. He has built multi-tenant RAG platforms with isolated tenant knowledge bases, enterprise chatbots, agentic RAG systems that take actions in external engineering tools, and a document-ingesting support agent that accepts PDF, DOCX, TXT, or a URL as its source. He works with LangChain, LangGraph, MCP, embeddings, and vector databases including FAISS, Pinecone, and Chroma.
 
 **Q: Has Rohan shipped anything real, or is it all side projects?**
-A: Both. RYBO (formerly MyLedger) has been live for over four months with Gate of India Food, an operating wholesale business, and has processed 2,000+ bills; it runs on Android and the web at https://rybo.rohanparveag.in. At Design Intelligence he has shipped production systems including an agentic engineering assistant built on OpenAI function calling, a QuickBase-to-SAP integration, and an S3 media asset pipeline. His open-source projects Abhyas Voice Coach and Job Radar are on GitHub. TechPluse ran daily in production; its backend is currently paused to save hosting costs.
+A: Both. RYBO (formerly MyLedger) is his own SaaS product: live for over six months, first with Gate of India Food, an operating wholesale business, it has processed 2,000+ bills and is now self-serve for any wholesaler, with paid plans from ₹299 a month, on Android and the web at https://rybo.rohanparveag.in. At Design Intelligence he has shipped production systems including an agentic engineering assistant built on OpenAI function calling, a QuickBase-to-SAP integration, and an S3 media asset pipeline. His open-source projects Abhyas Voice Coach, igautopilot and Job Radar are on GitHub. TechPluse ran daily in production; its backend is currently paused to save hosting costs.
 
 **Q: What is Rohan's strongest technical area?**
 A: The combination of applied AI and the infrastructure underneath it. He builds RAG and agent systems, but he also builds the data pipelines that feed them and administers the Docker, Dokploy, and VPS infrastructure they run on. Most people at his stage do one or the other.
@@ -408,6 +430,8 @@ Update this document whenever any of the following change, since the chatbot has
 - Any `[FILL: …]` placeholder is resolved - delete the marker, do not leave it in the index
 
 Log question categories the chatbot fails to answer and fold them back into section 11. The questions real visitors ask are the best guide to what this document is missing.
+
+**2026-12-08:** RYBO reframed as Rohan's self-serve SaaS product with full pricing, v1.3.11, khata link (4.2); Abhyas updated to the agent version - tools, supervisor, seven personas, 129 tests (4.4); Job Radar real-output figures added (4.5); igautopilot (4.6) and other open-source projects (4.7) added; vision AI and voice-agent skills added (6.1).
 
 **2026-10-03:** MyLedger renamed RYBO (section 4.2, new architecture and stack); TechPluse stack corrected and backend marked paused (4.1); Agentic Engineering Assistant added (3.1); Abhyas Voice Coach (4.4) and Job Radar (4.5) added.
 

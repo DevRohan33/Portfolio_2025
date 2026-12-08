@@ -86,13 +86,14 @@ export default function AppDetailsClient({ app }: { app: App }) {
                 {app.screenshots.map((imgSrc, index) => (
                   <div key={index} className="snap-center flex-shrink-0 cursor-pointer group">
                     <div
-                      className="relative overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-gray-100 h-72 md:h-96 w-auto aspect-[9/16] transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1"
+                      className="relative overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-gray-100 h-72 md:h-96 transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1"
                       onClick={() => setFullScreenImg(imgSrc)}
                     >
+                      {/* Fixed height, natural width: the whole screenshot, never cropped. */}
                       <img
                         src={imgSrc}
                         alt={`Screenshot ${index + 1}`}
-                        className="w-full h-full object-cover"
+                        className="h-full w-auto max-w-none"
                       />
                     </div>
                   </div>

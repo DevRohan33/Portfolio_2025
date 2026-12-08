@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { flagshipProjects, tier2Projects, tier3Projects } from "@/content/site";
+import {
+  flagshipProjects,
+  openSourceProjects,
+  personalInfo,
+  tier2Projects,
+  tier3Projects,
+} from "@/content/site";
 import FlagshipCard from "@/components/FlagshipCard";
+import { imageSize } from "@/content/imageSizes";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { PERSON_ID, WEBSITE_ID, abs, breadcrumbs, graph, pageMeta } from "@/lib/seo";
@@ -12,7 +19,7 @@ import HandNote from "@/components/HandNote";
 export const metadata: Metadata = pageMeta({
   title: "Work",
   description:
-    "Production systems, live products and open-source projects by SK Rohan Parveag: RYBO, an agentic engineering assistant, a real-time voice coach, data pipelines and more.",
+    "Production systems, live products and open-source projects by SK Rohan Parveag: RYBO, an agentic engineering assistant, the Abhyas voice agent, igautopilot, data pipelines and more.",
   path: "/work",
 });
 
@@ -64,6 +71,49 @@ export default function WorkPage() {
         </div>
 
         <div className="mt-24">
+          <Reveal className="flex items-center justify-between gap-3 flex-wrap mb-6">
+            <p className="label-eyebrow text-accent">OPEN SOURCE · MIT</p>
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              className="label-eyebrow flex items-center gap-1 hover:text-accent"
+            >
+              All on GitHub <ArrowUpRight size={12} />
+            </a>
+          </Reveal>
+          <Reveal className="divide-y divide-hairline border-y border-hairline">
+            {openSourceProjects.map((project) => (
+              <div
+                key={project.name}
+                className="grid md:grid-cols-[220px_1fr_auto] items-baseline gap-x-6 gap-y-1 py-5"
+              >
+                <span className="font-serif text-[20px] font-medium">{project.name}</span>
+                <span className="text-[14px] text-text-muted">{project.description}</span>
+                <div className="flex gap-4 shrink-0">
+                  {project.slug && (
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="label-eyebrow hover:text-accent"
+                    >
+                      Case study
+                    </Link>
+                  )}
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="label-eyebrow flex items-center gap-1 hover:text-accent"
+                  >
+                    Code <ArrowUpRight size={12} />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+
+        <div className="mt-24">
           <Reveal>
             <p className="label-eyebrow mb-8">SUPPORTING WORK</p>
           </Reveal>
@@ -74,13 +124,13 @@ export default function WorkPage() {
                 delay={i * 60}
                 className="group border border-hairline rounded-card p-6 hover:border-white/20 transition-colors"
               >
-                <div className="relative aspect-[16/9] mb-5 rounded-control overflow-hidden border border-hairline bg-surface-raised">
+                <div className="mb-5 rounded-control overflow-hidden border border-hairline bg-surface-raised">
                   <Image
                     src={project.image}
                     alt={`${project.title} preview`}
-                    fill
+                    {...imageSize(project.image)}
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-top opacity-85 group-hover:opacity-100 transition-opacity"
+                    className="block w-full h-auto opacity-85 group-hover:opacity-100 transition-opacity"
                   />
                 </div>
                 <h3 className="font-serif text-[22px] font-medium">{project.title}</h3>

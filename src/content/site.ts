@@ -12,7 +12,7 @@ export const personalInfo = {
   leetcodeHandle: "/u/rp-",
   heroLines: ["I build AI systems", "that survive contact", "with production."],
   heroSub:
-    "RAG and agent pipelines, the data infrastructure that feeds them, and the deployments that keep them running. Currently backend and AI at Design Intelligence.",
+    "RAG, voice and vision agents, the data infrastructure that feeds them, and the deployments that keep them running. Backend and AI at Design Intelligence, and the builder of RYBO, a billing product wholesalers pay for.",
 };
 
 /**
@@ -27,11 +27,11 @@ export const faqs = [
   },
   {
     q: "What has Rohan built?",
-    a: "His main projects are RYBO, a wholesale billing and operations app live with a real distributor (2,000+ bills); an Agentic Engineering Assistant in production at Design Intelligence; Abhyas, an open-source real-time voice interview coach; Job Radar, an open-source daily job-matching pipeline; and TechPluse, an automated AI news pipeline.",
+    a: "His main product is RYBO, a self-serve billing and operations SaaS for wholesalers and distributors, with paid plans from ₹299 a month and 2,000+ bills run through it by its first distributor. He also built an Agentic Engineering Assistant in production at Design Intelligence, and three open-source projects: Abhyas, a real-time voice agent that interviews and coaches you; igautopilot, an Instagram autopilot for founders; and Job Radar, a daily job-matching pipeline. TechPluse, an automated AI news pipeline, ran daily and is now paused.",
   },
   {
     q: "What technologies does Rohan work with?",
-    a: "Python, FastAPI and Django for backends; OpenAI function calling, LangChain, LangGraph and MCP for AI systems; Pinecone, Weaviate and Chroma for vector search; PostgreSQL and Firestore for data; and Docker, Dokploy, Firebase and Vercel to ship and run it.",
+    a: "Python, FastAPI and Django for backends; OpenAI function calling, LangChain, LangGraph and MCP for AI systems; real-time voice agents (streaming speech-to-text, LLM and text-to-speech) and vision models for document scanning and text extraction; Pinecone, Weaviate and Chroma for vector search; PostgreSQL and Firestore for data; and Docker, Dokploy, Firebase and Vercel to ship and run it.",
   },
   {
     q: "How much experience does Rohan have?",
@@ -71,11 +71,11 @@ export const flagshipProjects: FlagshipProject[] = [
   {
     slug: "rybo",
     name: "RYBO",
-    category: "Product",
+    category: "My Product · SaaS",
     status: "LIVE",
     summary:
-      "Billing, stock, dues and deliveries for wholesale distributors, on Android and the web. Formerly MyLedger - 2,000+ bills with a real distributor.",
-    tags: ["Flutter", "Cloud Functions", "Firestore", "Razorpay"],
+      "My own billing and operations product for wholesalers and distributors - billing, stock, dues, deliveries and team on Android and the web. Self-serve, 7-day free trial, plans from ₹299 a month.",
+    tags: ["Flutter", "Cloud Functions", "Firestore", "Razorpay", "SaaS"],
     link: "https://rybo.rohanparveag.in",
     image: "/projects/rybo/cover.webp",
     featured: true,
@@ -97,10 +97,22 @@ export const flagshipProjects: FlagshipProject[] = [
     category: "Voice AI",
     status: "OPEN SOURCE",
     summary:
-      "A real-time voice agent that interviews you and coaches your English - sub-second streaming replies, real barge-in, scoring on a separate loop.",
-    tags: ["FastAPI", "WebSockets", "STT / TTS", "SQLite"],
+      "An open-source voice agent that interviews you and coaches your English - it runs the session with tools and memory, while a supervisor agent reviews every answer. Sub-second spoken replies.",
+    tags: ["Voice agent", "Tool calling", "FastAPI", "WebSockets"],
     link: "https://github.com/DevRohan33/Abhyas-Voice-Coach",
     image: "/projects/abhyas/cover.webp",
+    featured: true,
+  },
+  {
+    slug: "igautopilot",
+    name: "igautopilot",
+    category: "Automation",
+    status: "OPEN SOURCE",
+    summary:
+      "Instagram on autopilot for founders: finds what's beating its own account's average in your niche, designs posts for your product, prepares tomorrow tonight, and posts on time.",
+    tags: ["Python", "Instagram Graph API", "Playwright", "Claude API"],
+    link: "https://github.com/DevRohan33/igautopilot",
+    image: "/projects/igautopilot/cover.webp",
     featured: true,
   },
   {
@@ -113,7 +125,6 @@ export const flagshipProjects: FlagshipProject[] = [
     tags: ["FastAPI", "Brave Search", "OpenAI", "Firestore"],
     link: "https://techpluse.in/",
     image: "/projects/techpluse/cover.webp",
-    featured: true,
   },
   {
     slug: "job-radar",
@@ -145,6 +156,57 @@ export const flagshipProjects: FlagshipProject[] = [
       "Multi-tenant RAG support agents, per-employee assistants, and automated billing for startups.",
     tags: ["Django", "LangChain", "RAG", "Docker"],
     image: "/image/auth_hero.png",
+  },
+];
+
+/** Public, MIT-licensed repos - shown as their own list on /work. */
+export type OpenSourceProject = {
+  name: string;
+  description: string;
+  repo: string;
+  /** Case study on this site, when there is one. */
+  slug?: string;
+};
+
+export const openSourceProjects: OpenSourceProject[] = [
+  {
+    name: "Abhyas Voice Coach",
+    description:
+      "A real-time voice agent that interviews you, coaches your English and gets better every session.",
+    repo: "https://github.com/DevRohan33/Abhyas-Voice-Coach",
+    slug: "abhyas",
+  },
+  {
+    name: "igautopilot",
+    description:
+      "Viral research, post design, day-before prep and scheduled posting for a founder's Instagram, from your own computer.",
+    repo: "https://github.com/DevRohan33/igautopilot",
+    slug: "igautopilot",
+  },
+  {
+    name: "Job Radar",
+    description:
+      "Scores LinkedIn's job-alert emails against your CV into one ranked Google Sheet, every morning.",
+    repo: "https://github.com/DevRohan33/job-radar",
+    slug: "job-radar",
+  },
+  {
+    name: "architecture-agent",
+    description:
+      "A Claude Code subagent that writes evidence-backed architecture docs with Mermaid diagrams.",
+    repo: "https://github.com/DevRohan33/architecture-agent",
+  },
+  {
+    name: "before-you-deploy",
+    description:
+      "AI prompts and security checklists to review a web app before it goes to production.",
+    repo: "https://github.com/DevRohan33/before-you-deploy",
+  },
+  {
+    name: "wasabi-image-optimizer",
+    description:
+      "Bulk-compresses images in Wasabi S3 to WebP, in parallel, with stop and resume.",
+    repo: "https://github.com/DevRohan33/wasabi-image-optimizer",
   },
 ];
 
@@ -232,6 +294,8 @@ export const pillars = [
       "Tool calling",
       "Multi-agent",
       "Voice agents",
+      "Vision & OCR",
+      "Document extraction",
       "LangChain",
       "LangGraph",
       "MCP",
@@ -313,7 +377,9 @@ export const aboutStory = `I build backend and AI systems: RAG pipelines, multi-
 
 What I actually care about is system design: taking a loosely defined requirement and turning it into an architecture, then a working product. I design for the ways LLM systems fail, enforcing correctness with rules in the backend instead of relying on prompt instructions. Deployment is part of owning that end to end - I use Docker, Dokploy, Vercel and Firebase to ship what I build - but I'd rather be known as the person who can take a requirement and carry it the whole way through.
 
-Side projects push that further. RYBO (formerly MyLedger) runs a real wholesale distributor's billing, stock and collections on Android and the web. Abhyas is a real-time voice agent that interviews you with sub-second streaming replies. Job Radar ranks LinkedIn's job alerts against my CV every morning for ₹0 a month. And TechPluse was a fully automated AI newsroom - its backend is paused for now to save on hosting costs.
+Outside work, RYBO is my own product. It started as a free tool for one wholesale distributor (it was called MyLedger then) and is now a self-serve billing and operations SaaS that any wholesaler can sign up for, with paid plans, offline billing and a customer khata link, on Android and the web. I keep improving it every week from what real businesses run into.
+
+I also open-source what I build for myself. Abhyas is a voice agent that interviews you: it runs the session with tools and memory, and a second agent reviews every answer, with sub-second spoken replies. igautopilot runs a founder's Instagram from their own computer, from viral research to posting on time. Job Radar ranks LinkedIn's job alerts against my CV every morning for ₹0 a month. TechPluse was a fully automated AI newsroom - its backend is paused for now to save on hosting costs.
 
 Before software, I worked as a maintenance engineer on solar plant systems - different domain, same instinct: a system either holds up under real conditions or it doesn't.`;
 
@@ -373,7 +439,7 @@ export const journey = [
   {
     period: "2026- now",
     title: "Shipping my own products",
-    body: "RYBO live with a real distributor; Abhyas and Job Radar open-sourced.",
+    body: "RYBO grew from one distributor's app into a self-serve SaaS with paid plans; Abhyas, igautopilot and Job Radar open-sourced.",
   },
 ];
 
@@ -385,7 +451,8 @@ export const skillGroups = [
       "OpenAI function calling · tool-calling & multi-agent systems",
       "LangChain · LangGraph · MCP",
       "Vector databases - Pinecone, Weaviate, FAISS, Chroma",
-      "Real-time voice agents - streaming STT / LLM / TTS over WebSockets",
+      "Real-time voice agents - streaming STT / LLM / TTS over WebSockets, tool calling, barge-in",
+      "Vision AI - document scanning, OCR and structured text extraction",
       "LLM integration & evaluation",
     ],
   },
@@ -493,7 +560,7 @@ export const usesData = {
     { label: "Languages", value: "Python · SQL" },
     { label: "Backend", value: "FastAPI · Django · Pydantic" },
     { label: "AI orchestration", value: "LangChain · LangGraph · MCP" },
-    { label: "LLM APIs", value: "OpenAI · Cohere · Sarvam" },
+    { label: "LLM APIs", value: "OpenAI · Anthropic · Cohere · Sarvam" },
     { label: "Frontend", value: "React · Next.js · Tailwind" },
     { label: "Mobile", value: "Flutter" },
   ],

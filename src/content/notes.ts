@@ -3,7 +3,7 @@ export type Note = {
   title: string;
   summary: string;
   date: string;
-  topic: "RAG" | "DATA" | "INFRA";
+  topic: "RAG" | "DATA" | "INFRA" | "AUTOMATION";
   body: string;
 };
 
@@ -203,5 +203,62 @@ A few things I'd take into any project after this one:
 **Audit trails come earlier than you think.** The moment more than one person touches shared data, "who changed this?" becomes the most important question in the app.
 
 The notebook it replaced had decades of institutional trust behind it. Software earns that the same way - slowly, in front of the person whose business depends on it.`,
+  },
+  {
+    slug: "building-an-instagram-autopilot",
+    title: "How I built an Instagram autopilot for my app",
+    summary:
+      "What I learned while building igautopilot: how to find posts that really did well, why every post waits for my approval, and how to post on time from a laptop that goes to sleep.",
+    date: "2026-12",
+    topic: "AUTOMATION",
+    body: `I built igautopilot because my own app needed an Instagram page. Doing it by hand meant four small jobs every day: decide what to post, make the post, write the caption, and post it at a good time. If you miss one day, it is easy to miss the next one too. Most founders stop after about two weeks.
+
+So I wrote a tool that does these four jobs for me. My only job is to approve the posts. Then I made it open source, so other founders can use it too.
+
+These are the main things I learned while building it.
+
+## Views alone don't show what worked
+
+The easy way to find good posts is to sort them by views. But that mostly shows you big accounts. 50,000 views is a normal day for an account with 2 million followers. For an account with 3,000 followers, 50,000 views is huge.
+
+So igautopilot compares each post with the same account's usual numbers. It finds the median score of that account's posts and divides each post's score by it. The score is the view count, or likes plus 3 times comments when views are not available. Comments count more because they are harder to get. If a post gets 1.5 times its account's median or more, it goes into the research file.
+
+This small change made the research much more useful. It now shows posts that did better than expected, and not only posts from famous accounts.
+
+## I copy the style, never the words
+
+I never copy the text of another post. What I take is the style of its first line, the hook. igautopilot puts each hook into a simple group: a number list, a how-to, a question, a mistake, a story, and a few more. Simple text rules do this. No AI is needed for it.
+
+The post ideas are written for my own product, from notes I keep in Markdown files: what the product does, who it is for, and how I talk. If I add an Anthropic API key, Claude writes the ideas and captions. But it can only use facts from my notes, so it does not make up things about my product.
+
+## Every post waits for my approval
+
+Posting everything automatically would be easy to build. But most people will not trust a tool to post for their brand from day one. I saw the same thing with RYBO. The owner checked the app against the paper notebook for two weeks before trusting it.
+
+So every evening, igautopilot prepares the next day's posts as drafts: the images or videos, the captions and the times. Nothing goes out until I click Approve. This takes about a minute a day, and I always know what will be posted.
+
+## A laptop is not a server
+
+igautopilot runs on my own computer. There is no server to pay for, and my Instagram token stays on my machine. The problem is that a laptop sleeps, loses Wi-Fi, or stays closed in a bag.
+
+A normal cron job runs at one exact minute, so on a laptop it will miss posts. Instead, igautopilot checks every 15 minutes, and also when I log in. Each time, it does whatever is due:
+
+- If a post time has passed, it posts when the laptop wakes up, on the same day.
+- If the laptop was off in the evening, it prepares today's posts on the next check.
+- It never posts in quiet hours at night. If a post is still missed by then, it skips that post for the day. A post at 2 a.m. is worse than no post.
+- It keeps a minimum gap between two posts, so it does not post three things at once after a long sleep.
+- If the network fails, it tries again on the next check. If Instagram gives a permanent error, it stops trying.
+
+These rules are simple. I found them by asking one question for every step: what happens if the laptop was asleep?
+
+## Some things stay manual
+
+igautopilot uses Meta's official Instagram API and posts like a normal person. By default that is two reels and one story a day, and it shows how many posts the API still allows. It writes draft replies for comments and DMs, but it never sends them by itself, because automatic replies can get an account restricted.
+
+My workspace folder has my token, notes, videos and numbers. Git ignores this whole folder. A git hook and a CI check also stop any personal file from being committed by mistake.
+
+## What I learned
+
+Good automation does not remove the person. It does the boring work and leaves the one decision that only the person can make. In igautopilot, that decision is "yes, post this", and nothing goes out without it.`,
   },
 ];

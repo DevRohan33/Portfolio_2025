@@ -43,6 +43,8 @@ const KNOWLEDGE_URLS = [
   [/RYBO|MyLedger/i, "/work/rybo", "RYBO"],
   [/Abhyas/i, "/work/abhyas", "Abhyas Voice Coach"],
   [/Job Radar/i, "/work/job-radar", "Job Radar"],
+  [/igautopilot/i, "/work/igautopilot", "igautopilot"],
+  [/Other open-source/i, "/work", "Open source"],
   [/Business Operations Platform/i, "/work/ai-workspace", "AI Workspace"],
   [
     /Technical work at Design Intelligence/i,
